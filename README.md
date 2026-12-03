@@ -5,15 +5,17 @@
 [![Issues](https://img.shields.io/github/issues/franck-paul/commentsWikibar)](https://github.com/franck-paul/commentsWikibar/issues)
 [![License](https://img.shields.io/github/license/franck-paul/commentsWikibar)](https://github.com/franck-paul/commentsWikibar/blob/main/LICENSE)
 
-Adds a formatting toolbar when public comments use the Dotclear wiki syntax in Dotclear blog.
+## Présentation
 
-Note: The markdown syntax is also take into account if the according syntax is installed and selected for public comments.
+Ajoute une barre d’outils de mise en forme au formulaire de commentaire lorsque la syntaxe wiki de Dotclear est utilisée (et Markdown si cette syntaxe est installée et sélectionnée).
 
-## Additional URL types
+Remarque : la syntaxe Markdown est également prise en charge si le plugin correspondant est installé et sélectionné pour les commentaires publics.
 
-The plugin will cope with post and page standard URLs. If you need more contexts, you should use the `initCommentsWikibar` behavior and adding your URL type to the given parameter.
+## Types d’URL supplémentaires
 
-Example for a new 'Entry' URL type :
+Le plugin prend en charge les URL standard des billets et des pages. Pour ajouter d’autres contextes, utilisez le comportement `initCommentsWikibar` et ajoutez le type d’URL voulu au paramètre fourni.
+
+Exemple pour ajouter le type d’URL `Entry` :
 
 ```php
 /**
@@ -27,10 +29,10 @@ public static function initCommentsWikibar(ArrayObject $supported_modes): string
 }
 ```
 
-## Support
+## Assistance
 
 [Github](https://github.com/franck-paul/commentsWikibar)
 
-## Localization
+## Traduction
 
 [Transifex](https://www.transifex.com/open-time/commentswikibar-dotclear-2-plugin/)
