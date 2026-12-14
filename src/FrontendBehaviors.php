@@ -100,25 +100,20 @@ class FrontendBehaviors
      *
      * @param  string $field Optional id of field
      */
-    public static function publicHeadContentHelper(?string $field = 'c_content'): void
+    public static function publicHeadContentHelper(string $field): void
     {
-        if (self::canActivate() && $field !== null && !in_array($field, self::$fields, true)) {
+        if ($field !== '' && !in_array($field, self::$fields, true)) {
             self::$fields[] = $field;
         }
     }
 
     /**
      * publicHeadContent behavior helper
-     *
-     * @param  string $field Optional id of field
      */
-    private static function publicHeadContentInject(?string $field = 'c_content'): void
+    private static function publicHeadContentInject(): void
     {
         if (self::canActivate() && !self::$injected) {
             self::$injected = true;
-
-            // Add the given field if necessary
-            self::publicHeadContentHelper($field);
 
             $settings = My::settings();
             // CSS
@@ -305,6 +300,10 @@ class FrontendBehaviors
 
     public static function publicHeadContent(): string
     {
+        // A the default Dotclear comment field id
+        self::publicHeadContentHelper('c_content');
+
+        // Inject data and JS
         self::publicHeadContentInject();
 
         return '';

@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\commentsWikibar;
@@ -54,20 +55,22 @@ class Install
 
                 $settings = My::settings();
 
-                foreach ([
-                    'active',
-                    'no_format',
-                    'no_br',
-                    'no_list',
-                    'no_pre',
-                    'no_quote',
-                    'no_url',
-                    'add_css',
-                    'add_jslib',
-                    'add_jsglue',
-                    'custom_css',
-                    'custom_jslib',
-                ] as $value) {
+                foreach (
+                    [
+                        'active',
+                        'no_format',
+                        'no_br',
+                        'no_list',
+                        'no_pre',
+                        'no_quote',
+                        'no_url',
+                        'add_css',
+                        'add_jslib',
+                        'add_jsglue',
+                        'custom_css',
+                        'custom_jslib',
+                    ] as $value
+                ) {
                     $rename($value, $settings);
                 }
             }

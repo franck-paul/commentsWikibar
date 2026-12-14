@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\commentsWikibar;
@@ -130,8 +131,8 @@ class Manage
         App::backend()->page()->openModule(
             __('Comments Wikibar'),
             My::cssLoad('wikibar.css') .
-            My::cssLoad('admin.css') .
-            App::backend()->page()->jsPageTabs('')
+                My::cssLoad('admin.css') .
+                App::backend()->page()->jsPageTabs('')
         );
 
         echo App::backend()->page()->breadcrumb(
