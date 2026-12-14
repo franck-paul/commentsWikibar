@@ -19,9 +19,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Comments Wikibar',
         'Adds a formatting toolbar when public comments use the wiki syntax',
         'Pep, Biou, Franck Paul and contributors',
-        '9.2',
+        '9.3',
         [
-            'date'        => '2026-12-14T09:25:47+0100',
+            'date'        => '2026-12-14T09:39:06+0100',
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'type'        => 'plugin',
