@@ -13,7 +13,7 @@ dotclear?.ready(() => {
 
     const comment_toolbar = new dotclear.wikibar.toolbar(
       field,
-      data.host,
+      data.base_url,
       data.legend_msg,
       data.label,
       data.elements,
