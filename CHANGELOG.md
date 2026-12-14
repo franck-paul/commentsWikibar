@@ -1,5 +1,11 @@
 # Changelog
 
+## 9.1, 9.2, 9.3 — 2026-12-14
+
+- Multiple field management, backward compatible with current 3rd party modules
+- New behavior 'commentsWikibarFields' to add more field
+- Fix a typo in bootstrap.js
+
 ## 9.0 — 2026-11-08
 
 - Cope with RTL

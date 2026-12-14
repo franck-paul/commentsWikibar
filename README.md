@@ -29,6 +29,15 @@ public static function initCommentsWikibar(ArrayObject $supported_modes): string
 }
 ```
 
+## Champs concernés
+
+Par défaut, seul le champ avec un id='c_content' est pris en charge. C'est le champ par défaut du formulaire de commentaire de Dotclear.
+
+Si un plugin souhaite ajouter un champ supplémentaire, il peut :
+
+- Utiliser la méthode `publicHeadContentHelper(<field>)` en précisant le nom du champ à ajouter à la liste en paramètre. Cette méthode peut être appelée plusieurs fois.
+- Enregistrer une fonction de rappel sur le behavior `'commentsWikibarFields'` avec lequel la liste complète des champs traités est fournie (sous forme d'un ArrayObject) et il est alors possible de compléter cette liste avec un `$fields->append(<field>)`.
+
 ## Assistance
 
 [Github](https://github.com/franck-paul/commentsWikibar)
