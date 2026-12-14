@@ -115,7 +115,14 @@ class FrontendBehaviors
         if (self::canActivate() && !self::$injected) {
             self::$injected = true;
 
+            // Let some 3rd party module adding their fields
+            $fields = new ArrayObject(self::$fields);
+            # --BEHAVIOR-- commentsWikibarFields -- ArrayObject<int, string>
+            App::behavior()->callBehavior('commentsWikibarFields', $fields);
+            self::$fields = array_values(array_unique($fields->getArrayCopy()));
+
             $settings = My::settings();
+
             // CSS
             if ($settings->getBool('add_css', false)) {
                 $css        = '';
