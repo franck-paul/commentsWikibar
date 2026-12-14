@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\commentsWikibar;
@@ -27,7 +28,19 @@ use Dotclear\Helper\Html\WikiToHtml;
 
 class FrontendBehaviors
 {
-    protected static function canActivate(): bool
+    /**
+     * List of fields where the toolbar must be set
+     *
+     * @var string[]
+     */
+    private static array $fields = [];
+
+    /**
+     * Set to true if the data and JS have already been injected
+     */
+    private static bool $injected = false;
+
+    private static function canActivate(): bool
     {
         $settings = My::settings();
         if ($settings->getBool('active', false) && App::blog()->settings()->get('system')->getBool('wiki_comments', false)) {
@@ -83,13 +96,30 @@ class FrontendBehaviors
     }
 
     /**
-     * publicHeadContent behavior helper
+     * Add a field
      *
      * @param  string $field Optional id of field
      */
     public static function publicHeadContentHelper(?string $field = 'c_content'): void
     {
-        if (self::canActivate()) {
+        if (self::canActivate() && $field !== null && !in_array($field, self::$fields, true)) {
+            self::$fields[] = $field;
+        }
+    }
+
+    /**
+     * publicHeadContent behavior helper
+     *
+     * @param  string $field Optional id of field
+     */
+    private static function publicHeadContentInject(?string $field = 'c_content'): void
+    {
+        if (self::canActivate() && !self::$injected) {
+            self::$injected = true;
+
+            // Add the given field if necessary
+            self::publicHeadContentHelper($field);
+
             $settings = My::settings();
             // CSS
             if ($settings->getBool('add_css', false)) {
@@ -162,7 +192,7 @@ class FrontendBehaviors
                     ->items($language_options)
                     ->translate(false)
                     ->label(new Label(__('Language:'), Label::OL_TF))
-                ->render();
+                    ->render();
 
                 $href_input = (new Url('link_url'))
                     ->size(35)
@@ -171,7 +201,7 @@ class FrontendBehaviors
                     ->autocomplete('url')
                     ->translate(false)
                     ->label((new Label(__('URL:'), Label::OL_TF)))
-                ->render();
+                    ->render();
 
                 $title_input = (new Input('link_title'))
                     ->type('text')
@@ -179,7 +209,7 @@ class FrontendBehaviors
                     ->maxlength(512)
                     ->translate(false)
                     ->label((new Label(__('Title:'), Label::OL_TF)))
-                ->render();
+                    ->render();
 
                 // Add an empty choice
                 array_unshift($language_options, (new Option('', '')));
@@ -188,7 +218,7 @@ class FrontendBehaviors
                     ->items($language_options)
                     ->translate(false)
                     ->label(new Label(__('Language:'), Label::OL_TF))
-                ->render();
+                    ->render();
 
                 $citeurl_input = (new Url('cite_url'))
                     ->size(35)
@@ -196,18 +226,18 @@ class FrontendBehaviors
                     ->autocomplete('url')
                     ->translate(false)
                     ->label((new Label(__('URL:'), Label::OL_TF)))
-                ->render();
+                    ->render();
 
                 $citelang_select = (new Select('cite_language'))
                     ->items($language_options)
                     ->translate(false)
                     ->label(new Label(__('Language:'), Label::OL_TF))
-                ->render();
+                    ->render();
 
                 echo
                 Html::jsJson('commentswikibar', [
                     'base_url'   => App::blog()->host(),
-                    'id'         => $field,
+                    'id'         => self::$fields,
                     'mode'       => $mode,
                     'legend_msg' => __('You can use the following shortcuts to format your text.'),
                     'label'      => __('Text formatting'),
@@ -268,14 +298,14 @@ class FrontendBehaviors
                         ],
                     ],
                 ]) .
-                My::jsLoad('bootstrap.js');
+                    My::jsLoad('bootstrap.js');
             }
         }
     }
 
     public static function publicHeadContent(): string
     {
-        self::publicHeadContentHelper();
+        self::publicHeadContentInject();
 
         return '';
     }

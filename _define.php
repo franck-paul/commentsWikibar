@@ -11,6 +11,7 @@
  * @copyright Pep
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 if (isset($this) && is_object($this) && method_exists($this, 'registerModule') && isset($this->id) && is_string($this->id)) {
@@ -24,6 +25,7 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'type'        => 'plugin',
+            'priority'    => 1100,  // In order to let other plugins define their specific fields
 
             'details'    => 'https://open-time.net/?q=commentsWikibar',
             'support'    => 'https://github.com/franck-paul/commentsWikibar',
