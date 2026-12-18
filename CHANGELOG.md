@@ -1,5 +1,9 @@
 # Changelog
 
+## 9.4 — 2026-12-18
+
+- Add dirty form monitoring (backend)
+
 ## 9.1, 9.2, 9.3 — 2026-12-14
 
 - Multiple field management, backward compatible with current 3rd party modules
