@@ -132,7 +132,8 @@ class Manage
             __('Comments Wikibar'),
             My::cssLoad('wikibar.css') .
                 My::cssLoad('admin.css') .
-                App::backend()->page()->jsPageTabs('')
+                App::backend()->page()->jsPageTabs('') .
+                App::backend()->page()->jsConfirmClose('options-form')
         );
 
         echo App::backend()->page()->breadcrumb(
