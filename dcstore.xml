@@ -1,11 +1,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="commentsWikibar">
     <name>Comments Wikibar</name>
-    <version>9.3</version>
+    <version>9.4</version>
     <author>Pep, Biou, Franck Paul and contributors</author>
     <desc>Adds a formatting toolbar when public comments use the wiki syntax</desc>
-    <date>2026-12-14T09:39:06+0100</date>
-    <file>https://github.com/franck-paul/commentsWikibar/releases/download/9.3/plugin-commentsWikibar-9.3.zip</file>
+    <date>2026-12-18T15:07:02+0100</date>
+    <file>https://github.com/franck-paul/commentsWikibar/releases/download/9.4/plugin-commentsWikibar-9.4.zip</file>
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://dotclear.org/plugin/detail/commentsWikibar</da:details>
     <da:support>https://github.com/franck-paul/commentsWikibar</da:support>
